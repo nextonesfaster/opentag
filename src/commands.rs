@@ -240,8 +240,7 @@ fn select_tag<'a>(
     if let Some(i) = FuzzySelect::with_theme(&ColorfulTheme::default())
         .with_prompt(prompt)
         .items(
-            &tags
-                .iter()
+            tags.iter()
                 .map(|t| t.names.first().expect("tag has no name"))
                 .collect::<Vec<_>>(),
         )
@@ -250,10 +249,10 @@ fn select_tag<'a>(
         let tag_ptr = tags.get_mut(i).expect("expected index in bounds") as *mut Tag;
         // SAFETY: `tag_ptr` is not mutated in this function and is valid
         let tag = unsafe { &mut *tag_ptr };
-        if !tag.subtags.is_empty() {
-            if let Some(t) = select_tag(&mut tag.subtags, rec_prompt, rec_prompt)? {
-                return Ok(Some(t));
-            }
+        if !tag.subtags.is_empty()
+            && let Some(t) = select_tag(&mut tag.subtags, rec_prompt, rec_prompt)?
+        {
+            return Ok(Some(t));
         }
         // SAFETY: `tag_ptr` is not mutated in this function and is valid
         return Ok(Some(unsafe { &mut *tag_ptr }));

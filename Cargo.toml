@@ -5,7 +5,6 @@ authors = ["Sujal Bolia <sujalbolia@gmail.com>"]
 edition = "2024"
 license = "MIT/Apache-2.0"
 description = "opentag opens a tagged path or URL using the configured system program"
-homepage = "https://github.com/nextonesfaster/opentag"
 repository = "https://github.com/nextonesfaster/opentag"
 keywords = ["open", "tags", "url", "file"]
 categories = ["command-line-utilities"]
@@ -17,19 +16,21 @@ name = "ot"
 path = "src/main.rs"
 
 [dependencies]
-open = "5.3.2"
-clap = { version = "4.5.37", features = [
+open = "5.4.5"
+clap = { version = "4.6.10", features = [
     "cargo",
     "derive",
     "wrap_help",
     "string",
 ] }
-serde = { version = "1.0.219", default-features = false, features = ["derive"] }
-serde_json = "1.0.140"
+serde = { version = "1.0.229", default-features = false, features = [
+    "derive",
+    "std",
+] }
+serde_json = "1.0.154"
 termcolor = "1.4.1"
 dirs-next = "2.0.0"
-shellexpand = "3.1.1"
-arboard = { version = "3.5.0", default-features = false }
-dialoguer = { version = "0.11.0", features = ["fuzzy-select"] }
-itertools = "0.14.0"
+shellexpand = "3.1.2"
+arboard = { version = "3.7.0", default-features = false }
+dialoguer = { version = "0.12.0", features = ["fuzzy-select"] }
 color-print = "0.3.7"

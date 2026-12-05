@@ -70,9 +70,9 @@ opentag (ot) opens tagged files or URLs using the default system application.
 Usage: ot [OPTIONS] [COMMAND-OR-TAG]
 
 Commands:
-  add     Add a new tag [aliases: -a]
-  remove  Remove an existing tag [aliases: -r]
-  update  Update an existing tag [aliases: -u]
+  add     Add a new tag [alias: -a]
+  remove  Remove an existing tag [alias: -r]
+  update  Update an existing tag [alias: -u]
 
 Options:
   -p, --print           Print the path or the URL instead of opening it
@@ -80,6 +80,7 @@ Options:
   -c, --copy            Copy the path or the URL to the system clipboard
   -C, --silent-copy     Copy the path or the URL to the system clipboard without opening it
   -l, --list            List all global tags or subtags of specified tag
+      --data-path       Print the path to the tags data file
   -h, --help            Print help (see more with '--help')
   -V, --version         Print version
 ```
@@ -139,7 +140,7 @@ By default, the location of this file is `$DATA_DIR/opentag/tags.json` where `$D
 |  macOS   | `/Users/Alice/Library/Application Support` |
 | Windows  |      `C:\Users\Alice\AppData\Roaming`      |
 
-You can override this by setting the `OPENTAG_DATA` environment variable as the path of the tags file. The environment variable takes precedence over the default location.
+You can override this by setting the `OPENTAG_DATA` environment variable as the path of the tags file. The environment variable takes precedence over the default location. Run `ot --data-path` to print the path currently in use.
 
 ## Installation
 

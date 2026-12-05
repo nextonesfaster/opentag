@@ -35,6 +35,8 @@ fn run_app() -> Result<()> {
         } else {
             return Err(Error::NoTagFound.into());
         }
+    } else if matches.get_flag("data-path") {
+        println!("{}", path.display());
     } else if matches.get_flag("list") {
         if app.has_subcommands() {
             commands::list_tags_from_app(app, "TAGS")?;
