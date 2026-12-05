@@ -134,11 +134,11 @@ pub(crate) fn write_tags<P: AsRef<Path>>(tags: Tags, path: P) -> Result<()> {
 pub(crate) fn create_tags_file<P: AsRef<Path>>(path: P) -> Result<()> {
     let path = path.as_ref();
 
-    if let Some(parent) = path.parent() {
-        if !parent.exists() {
-            fs::create_dir_all(parent)?;
-        }
-    };
+    if let Some(parent) = path.parent()
+        && !parent.exists()
+    {
+        fs::create_dir_all(parent)?;
+    }
 
     fs::write(path, "[]")?;
 

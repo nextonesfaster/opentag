@@ -43,6 +43,13 @@ pub(crate) fn create_tags_app(tags: &Tags) -> Command {
                 .valid(AnsiColor::Cyan.on_default()),
         )
         .args(get_global_args())
+        .arg(
+            Arg::new("data-path")
+                .long("data-path")
+                .action(ArgAction::SetTrue)
+                .conflicts_with_all(["print", "app", "copy", "silent-copy", "list"])
+                .help("Print the path to the tags data file"),
+        )
         .group(
             ArgGroup::new("cmd-req")
                 .args(["print", "copy", "silent-copy", "app"])
